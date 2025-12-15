@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dedektif Sincap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&display=swap');
+        body { font-family: 'Fredoka', sans-serif; color: #2c3e50; background: linear-gradient(-45deg, #ff9a44, #f1c40f, #2ecc71, #3498db); background-size: 400% 400%; animation: gradientBG 12s ease infinite; min-height: 100vh; overflow-x: hidden; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .navbar { background: rgba(255, 255, 255, 0.9) !important; backdrop-filter: blur(10px); padding: 1rem 0; border-bottom: 2px solid rgba(255,255,255,0.3); }
+        .navbar-brand { font-weight: 800; font-size: 1.6rem; color: #e67e22 !important; letter-spacing: 1px; }
+        .nav-link { color: #2c3e50 !important; font-weight: 600; transition: 0.3s; } .nav-link:hover { color: #e67e22 !important; transform: translateY(-2px); }
+        .hero-section { padding: 80px 0; position: relative; overflow: hidden; }
+        .hero-title { font-size: 3.8rem; font-weight: 800; color: #fff; text-shadow: 4px 4px 0px rgba(0,0,0,0.1); line-height: 1.1; }
+        .hero-text { color: #fff; font-size: 1.4rem; font-weight: 500; text-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
+        .floating-item { position: absolute; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15)); opacity: 0.9; }
+        .float-slow { animation: floatAnim 7s ease-in-out infinite; } .float-medium { animation: floatAnim 5s ease-in-out infinite 1s; } .float-fast { animation: floatAnim 4s ease-in-out infinite 0.5s; }
+        @keyframes floatAnim { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-25px) rotate(5deg); } }
+        .custom-card { border: none; border-radius: 20px; background: rgba(255,255,255,0.95); box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s; overflow: hidden; }
+        .custom-card:hover { transform: translateY(-10px) scale(1.02); }
+        .badge-category { background-color: #e67e22; color: white; border-radius: 50px; padding: 5px 15px; font-size: 0.85rem; }
+        .btn-custom-white { background-color: white; color: #e67e22; border-radius: 50px; padding: 15px 35px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
+        .btn-custom-white:hover { background-color: #fff3e0; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fa-solid fa-user-secret me-2"></i>Dedektif Sincap</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item me-3 fw-bold text-secondary">Merhaba, {{ current_user.username }}! 🌰</li>
+                        <li class="nav-item"><a class="nav-link" href="/ilanlarim"><i class="fa-solid fa-box-archive"></i> İlanlarım</a></li>
+                        <li class="nav-item"><a class="btn btn-warning text-white fw-bold btn-sm rounded-pill px-3 me-2" href="/add"><i class="fa-solid fa-plus"></i> İlan Ekle</a></li>
+                        <li class="nav-item"><a class="nav-link text-danger" href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Çıkış</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="/login">Giriş Yap</a></li>
+                        <li class="nav-item ms-2"><a class="btn btn-warning text-white fw-bold rounded-pill px-4" href="/register">Kayıt Ol</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 z-2">
+                    <h1 class="hero-title">Kaybettiklerin<br>Seni Bekliyor!</h1>
+                    <p class="hero-text mb-4">Okulda veya sokakta unuttuğun eşyaları dert etme. Topluluğumuz senin için bulup saklıyor.</p>
+                    <div class="d-flex gap-3">
+                        {% if not current_user.is_authenticated %}<a href="/register" class="btn btn-custom-white"><i class="fa-solid fa-user-plus me-2"></i>Aramıza Katıl</a>{% else %}<a href="/add" class="btn btn-custom-white"><i class="fa-solid fa-camera me-2"></i>Eşya Buldum!</a>{% endif %}
+                    </div>
+                </div>
+                <div class="col-lg-6 position-relative text-center" style="height: 450px;">
+                    <div class="floating-item float-medium" style="font-size: 8rem; top: 15%; left: 30%; z-index: 10;">🐿️</div>
+                    <i class="fa-solid fa-box-open floating-item float-slow" style="font-size: 7rem; color: #fff; top: 40%; left: 15%; z-index: 5;"></i>
+                    <i class="fa-solid fa-magnifying-glass floating-item float-medium" style="font-size: 5rem; color: #34495e; top: 10%; right: 15%; transform: rotate(15deg); opacity: 0.8;"></i>
+                    <i class="fa-solid fa-key floating-item float-fast" style="font-size: 3.5rem; color: #f1c40f; bottom: 20%; right: 30%; transform: rotate(-20deg);"></i>
+                    <i class="fa-solid fa-camera floating-item float-slow" style="font-size: 4rem; color: #2980b9; top: 50%; right: 5%; transform: rotate(10deg);"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container pb-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show rounded-4 shadow-sm" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        <div class="d-flex align-items-center mb-4 pt-4">
+            <span class="bg-white text-warning rounded-circle p-2 me-3 shadow-sm"><i class="fa-solid fa-search fa-xl"></i></span>
+            <h3 class="fw-bold text-white m-0" style="text-shadow: 1px 1px 5px rgba(0,0,0,0.2);">Son Bulunanlar</h3>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for item in items %}
+            <div class="col">
+                <div class="card custom-card h-100">
+                    <div class="position-relative">
+                        {% if item.image_url %}<img src="{{ item.image_url }}" class="card-img-top" style="height: 220px; object-fit: cover;">{% else %}<div class="d-flex align-items-center justify-content-center bg-light" style="height: 220px;"><i class="fa-solid fa-image fa-3x text-muted opacity-25"></i></div>{% endif %}
+                        <span class="position-absolute top-0 end-0 m-3 badge-category shadow-sm">{{ item.category }}</span>
+                    </div>
+                    <div class="card-body">
+                        <small class="text-muted fw-bold mb-2 d-block"><i class="fa-regular fa-clock text-warning"></i> {{ item.found_date.strftime('%d.%m.%Y') }}</small>
+                        <h5 class="card-title fw-bold text-dark">{{ item.title }}</h5>
+                        <p class="card-text text-secondary small">{{ item.description[:80] }}...</p>
+                        <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-bold text-secondary"><i class="fa-solid fa-location-dot text-danger"></i> {{ item.district }}</span>
+                            
+                            <a href="/detay/{{ item.item_id }}" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-bold">İncele</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-5"><div class="bg-white p-5 rounded-5 shadow-lg mx-auto" style="max-width: 600px; opacity: 0.95;"><h3 class="text-dark fw-bold">Henüz hiç eşya yok!</h3></div></div>
+            {% endfor %}
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
